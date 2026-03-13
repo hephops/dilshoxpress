@@ -1,0 +1,1399 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="DilShoxPress Admin Panel - Zamonaviy boshqaruv tizimi" />
+  <meta name="theme-color" content="#6366f1" />
+  <title>DilShoxPress Admin 1.2</title>
+  
+  <!-- Google Fonts - Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css?v=20260310" />
+  
+  <!-- Chart.js for Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body data-menu-hover="left">
+  <svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true" focusable="false">
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm10 8h8V11h-8v10zM3 21h8v-6H3v6zm10-10h8V3h-8v8z"/></symbol>
+    <symbol id="i-analytics" viewBox="0 0 24 24"><path d="M5 9h3v10H5V9zm5-4h3v14h-3V5zm5 7h3v7h-3v-7z"/></symbol>
+    <symbol id="i-balance" viewBox="0 0 24 24"><path d="M21 6H3v12h18V6zm-2 10H5V8h14v8zm-7-1a3 3 0 100-6 3 3 0 000 6z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zM8 11c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.98 1.97 3.45V19h7v-2.5c0-2.33-4.67-3.5-7-3.5z"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M19 3H4.99C3.89 3 3 3.9 3 5v14c0 1.1.89 2 1.99 2H19c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 12h-4c0 1.66-1.34 3-3 3s-3-1.34-3-3H5V5h14v10z"/></symbol>
+    <symbol id="i-process" viewBox="0 0 24 24"><path d="M7 2h10v4H7V2zm10 16h4v4h-4v-4zM3 18h4v4H3v-4zm8-7h2v11h-2V11zm6-4h2v7h-2V7zM5 7h2v7H5V7z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm0 2.5L18.5 9H14V4.5zM8 13h8v2H8v-2zm0 4h8v2H8v-2z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1 14l-4-4 1.4-1.4 2.6 2.6 5.6-5.6L18 9l-7 7z"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 13h4l2-4 4 8 2-4h6v-2h-4l-2 4-4-8-2 4H3v2z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M12 1a5 5 0 00-5 5v3H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2V11a2 2 0 00-2-2h-2V6a5 5 0 00-5-5zm-3 8V6a3 3 0 016 0v3H9zm3 4a2 2 0 110 4 2 2 0 010-4z"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><path d="M7 14a5 5 0 114.58-7H22v3h-2v2h-2v2h-2.42A5 5 0 017 14zm0-2a3 3 0 100-6 3 3 0 000 6z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.8 1.42-1.42zM1 13h3v-2H1v2zm10-8h2V2h-2v3zm8.45-.55l-1.41-1.41-1.8 1.79 1.42 1.42 1.79-1.8zM17.24 19.16l1.8 1.79 1.41-1.41-1.79-1.8-1.42 1.42zM20 11v2h3v-2h-3zm-9 11h2v-3h-2v3zM4.96 20.95l1.8-1.79-1.42-1.42-1.79 1.8 1.41 1.41zM12 8a4 4 0 100 8 4 4 0 000-8z"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M19 18H6a4 4 0 010-8c.35 0 .69.05 1.02.14A5.5 5.5 0 0117.5 8 4.5 4.5 0 0119 18z"/></symbol>
+    <symbol id="i-rain" viewBox="0 0 24 24"><path d="M19 16H6a4 4 0 010-8c.35 0 .69.05 1.02.14A5.5 5.5 0 0117.5 6 4.5 4.5 0 0119 16zm-9 2.5l-1.2 2h2.4l-1.2-2zm4 0l-1.2 2h2.4l-1.2-2zm-8 0l-1.2 2h2.4l-1.2-2z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M14.5 3.5A8.5 8.5 0 1019 19a7.5 7.5 0 01-4.5-15.5z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 5c-5.5 0-9.4 4.1-10.7 6 .3.4 4.2 8 10.7 8s10.4-7.6 10.7-8c-1.3-1.9-5.2-6-10.7-6zm0 11a4 4 0 110-8 4 4 0 010 8zm0-2.2a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6z"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M2.7 1.3L1.3 2.7l3.1 3.1C2.8 7.1 1.6 8.7 1 9.7c.3.4 4.2 8 10.7 8 2.5 0 4.6-.8 6.3-1.9l3.3 3.3 1.4-1.4L2.7 1.3zM12 7.8a4 4 0 013.9 4.8l-1.8-1.8a1.8 1.8 0 00-2.2-2.2L10.1 6.8c.6-.3 1.2-.5 1.9-.5zm8.6 1.9c-.5-.8-1.6-2.2-3.2-3.4l-1.5 1.5c1.3.8 2.3 1.8 2.9 2.6-.7 1-3.7 5.7-8.8 5.7-1.2 0-2.2-.2-3.1-.6l-1.3 1.3c1.5.8 3.3 1.3 5.3 1.3 6.5 0 10.4-7.6 10.7-8z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 17l1.41-1.41L8.83 13H20v-2H8.83l2.58-2.59L10 7l-5 5 5 5zM4 4h8V2H4a2 2 0 00-2 2v16a2 2 0 002 2h8v-2H4V4z"/></symbol>
+    
+    <!-- Action Icons - Rounded Modern Design -->
+    <symbol id="i-view" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></symbol>
+    <symbol id="i-delete" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><path d="M20.54 5.23l-1.39-1.68C18.88 3.21 18.47 3 18 3H6c-.47 0-.88.21-1.16.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6.5c0-.48-.17-.93-.46-1.27zM6.24 5h11.52l.83 1H5.42l.82-1zM19 19H5V8h14v11zm-5-6h-2v2h-2v-2H8v-2h2v-2h2v2h2v2z"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></symbol>
+    <symbol id="i-details" viewBox="0 0 24 24"><path d="M11 17h2v-6h-2v6zm1-15C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM11 9h2V7h-2v2z"/></symbol>
+    <symbol id="i-order" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></symbol>
+    <symbol id="i-stats" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></symbol>
+    <symbol id="i-warehouse" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-3 10h-2v2h2v2h-2v2h2v2H8v-2h2v-2H8v-2h2v-2H8v-2h2V9H8V7h2V5h4v14z"/></symbol>
+  </svg>
+
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-logo-wrap">
+        <img src="Новая папка/Comp 8_00000.jpg" alt="Comp Logo" class="login-logo" />
+      </div>
+      <h1>Comp | DilShoxPress</h1>
+      <p>Admin panelga kirish</p>
+      <form id="loginForm" class="grid-form">
+        <label>
+          Login
+          <input type="text" id="loginName" required placeholder="admin" />
+        </label>
+        <label>
+          Parol
+          <div class="password-field">
+            <input type="password" id="loginPassword" required placeholder="••••••" />
+            <button type="button" id="toggleLoginPassword" class="password-toggle" aria-label="Parolni ko‘rsatish" aria-pressed="false">
+              <svg viewBox="0 0 24 24"><use href="#i-eye"/></svg>
+            </button>
+          </div>
+        </label>
+        <button type="submit">Kirish</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="Новая папка/Comp 8_00000.jpg" alt="Comp Logo" />
+        <div>
+          <h2>Comp</h2>
+          <small>DilShoxPress</small>
+        </div>
+        <button type="button" id="sidebarToggle" class="sidebar-toggle" aria-label="Menyuni yig‘ish" aria-pressed="false">☰</button>
+      </div>
+      <nav>
+        <button class="menu-btn active" data-section="dashboard"><svg class="menu-icon" viewBox="0 0 24 24"><use href="#i-dashboard"/></svg><span>Dashboard</span></button>
+        <button class="menu-btn" data-section="balans"><svg class="menu-icon" viewBox="0 0 24 24"><use href="#i-balance"/></svg><span>Balans</span></button>
+        <button class="menu-btn" data-section="mijoz"><svg class="menu-icon" viewBox="0 0 24 24"><use href="#i-users"/></svg><span>Mijoz</span></button>
+        <button class="menu-btn" data-section="buyurtmalar"><svg class="menu-icon" viewBox="0 0 24 24"><use href="#i-file"/></svg><span>Buyurtmalar</span></button>
+
+        <button class="menu-btn" data-section="sklad">
+          <svg class="menu-icon" viewBox="0 0 24 24"><use href="#i-inbox"/></svg>
+          <span>Sklad</span>
+        </button>
+
+        <button class="menu-btn" data-section="faollik"><svg class="menu-icon" viewBox="0 0 24 24"><use href="#i-activity"/></svg><span>Faollik Jurnali</span></button>
+        <button class="menu-btn" data-section="foydalanuvchilar"><svg class="menu-icon" viewBox="0 0 24 24"><use href="#i-lock"/></svg><span>Foydalanuvchilar</span></button>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="menu-btn logout-btn"><svg class="menu-icon" viewBox="0 0 24 24"><use href="#i-logout"/></svg><span>Chiqish</span></button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <h1 id="pageTitle">Dashboard</h1>
+        <div class="topbar-right">
+          <button type="button" id="themeToggle" class="theme-toggle" aria-label="Mavzuni almashtirish" aria-pressed="true">
+            <svg viewBox="0 0 24 24"><use id="themeToggleIcon" href="#i-moon"/></svg>
+            <span id="themeToggleLabel">Dark</span>
+          </button>
+          <div class="meta-card weather-card">
+            <span class="meta-icon"><svg viewBox="0 0 24 24"><use id="weatherIconUse" href="#i-sun"/></svg></span>
+            <strong id="weatherTemp">22°</strong>
+          </div>
+          <div class="meta-card clock-card">
+            <strong id="clockTime">00:00</strong>
+            <small id="clockDate">-- --- ----</small>
+          </div>
+          <div class="profile-card">
+            <span class="profile-avatar"><svg viewBox="0 0 24 24"><use href="#i-user"/></svg></span>
+            <div class="profile-text">
+              <strong id="profileName">Foydalanuvchi</strong>
+              <small>Online</small>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section id="dashboard" class="panel active">
+        <div class="dashboard-mini-tabs">
+          <button type="button" class="mini-tab active" data-view="dashboard">Dashboard</button>
+          <button type="button" class="mini-tab" data-view="analytics">Analitika</button>
+        </div>
+        
+        <!-- Dashboard Stats Grid -->
+        <div class="dashboard-stats-grid" id="dashboardStatsGrid">
+          <article class="dash-stat-card dash-stat-primary">
+            <div class="dash-stat-icon">
+              <svg viewBox="0 0 24 24"><use href="#i-balance"/></svg>
+            </div>
+            <div class="dash-stat-content">
+              <span class="dash-stat-label">Balans (Kirim)</span>
+              <strong class="dash-stat-value" id="dashKirimSum">0 so'm</strong>
+              <small class="dash-stat-change positive" id="dashKirimChange">+0% bu oy</small>
+            </div>
+          </article>
+          
+          <article class="dash-stat-card dash-stat-success">
+            <div class="dash-stat-icon">
+              <svg viewBox="0 0 24 24"><use href="#i-users"/></svg>
+            </div>
+            <div class="dash-stat-content">
+              <span class="dash-stat-label">Mijozlar</span>
+              <strong class="dash-stat-value" id="dashMijozCount">0</strong>
+              <small class="dash-stat-change positive" id="dashMijozChange">+0% bu oy</small>
+            </div>
+          </article>
+          
+          <article class="dash-stat-card dash-stat-warning">
+            <div class="dash-stat-icon">
+              <svg viewBox="0 0 24 24"><use href="#i-order"/></svg>
+            </div>
+            <div class="dash-stat-content">
+              <span class="dash-stat-label">Buyurtmalar</span>
+              <strong class="dash-stat-value" id="dashOrderCount">0</strong>
+              <small class="dash-stat-change positive" id="dashOrderChange">+0% bu oy</small>
+            </div>
+          </article>
+          
+          <article class="dash-stat-card dash-stat-info">
+            <div class="dash-stat-icon">
+              <svg viewBox="0 0 24 24"><use href="#i-warehouse"/></svg>
+            </div>
+            <div class="dash-stat-content">
+              <span class="dash-stat-label">Sklad (Kirim)</span>
+              <strong class="dash-stat-value" id="dashSkladKirimCount">0</strong>
+              <small class="dash-stat-change">Partiyalar</small>
+            </div>
+          </article>
+          
+          <article class="dash-stat-card dash-stat-accent">
+            <div class="dash-stat-icon">
+              <svg viewBox="0 0 24 24"><use href="#i-process"/></svg>
+            </div>
+            <div class="dash-stat-content">
+              <span class="dash-stat-label">Yarim Tayyor</span>
+              <strong class="dash-stat-value" id="dashYarimCount">0</strong>
+              <small class="dash-stat-change">Mahsulotlar</small>
+            </div>
+          </article>
+          
+          <article class="dash-stat-card dash-stat-secondary">
+            <div class="dash-stat-icon">
+              <svg viewBox="0 0 24 24"><use href="#i-check"/></svg>
+            </div>
+            <div class="dash-stat-content">
+              <span class="dash-stat-label">Tayyor Mahsulot</span>
+              <strong class="dash-stat-value" id="dashTayyorCount">0</strong>
+              <small class="dash-stat-change">Sonda</small>
+            </div>
+          </article>
+          
+          <article class="dash-stat-card dash-stat-danger">
+            <div class="dash-stat-icon">
+              <svg viewBox="0 0 24 24"><use href="#i-activity"/></svg>
+            </div>
+            <div class="dash-stat-content">
+              <span class="dash-stat-label">Faollik (Bugun)</span>
+              <strong class="dash-stat-value" id="dashActivityCount">0</strong>
+              <small class="dash-stat-change">Amallar</small>
+            </div>
+          </article>
+          
+          <article class="dash-stat-card dash-stat-dark">
+            <div class="dash-stat-icon">
+              <svg viewBox="0 0 24 24"><use href="#i-stats"/></svg>
+            </div>
+            <div class="dash-stat-content">
+              <span class="dash-stat-label">Jami Aylanma</span>
+              <strong class="dash-stat-value" id="dashTotalTurnover">0 so'm</strong>
+              <small class="dash-stat-change">Oylik</small>
+            </div>
+          </article>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="dashboard-quick-actions" id="dashboardQuickActions">
+          <h3 class="dash-section-title">Tezkor Amallar</h3>
+          <div class="quick-actions-grid">
+            <button type="button" class="quick-action-card" data-action="new-mijoz">
+              <div class="quick-action-icon quick-action-icon-primary">
+                <svg viewBox="0 0 24 24"><use href="#i-users"/></svg>
+              </div>
+              <span>Yangi Mijoz</span>
+            </button>
+            <button type="button" class="quick-action-card" data-action="new-balans">
+              <div class="quick-action-icon quick-action-icon-success">
+                <svg viewBox="0 0 24 24"><use href="#i-balance"/></svg>
+              </div>
+              <span>To'lov Qo'shish</span>
+            </button>
+            <button type="button" class="quick-action-card" data-action="new-order">
+              <div class="quick-action-icon quick-action-icon-warning">
+                <svg viewBox="0 0 24 24"><use href="#i-order"/></svg>
+              </div>
+              <span>Buyurtma</span>
+            </button>
+            <button type="button" class="quick-action-card" data-action="new-kirim">
+              <div class="quick-action-icon quick-action-icon-info">
+                <svg viewBox="0 0 24 24"><use href="#i-inbox"/></svg>
+              </div>
+              <span>Kirim Tovar</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Analytics Panel (Hidden by default) -->
+        <div class="analytics-panel hidden" id="analyticsPanel">
+          <!-- Analytics Stats Cards -->
+          <div class="analytics-stats-cards">
+            <article class="analytics-stat-card analytics-stat-primary">
+              <div class="analytics-stat-icon">
+                <svg viewBox="0 0 24 24"><use href="#i-balance"/></svg>
+              </div>
+              <div class="analytics-stat-content">
+                <span class="analytics-stat-label">Жами Кирим (Сумма)</span>
+                <strong class="analytics-stat-value" id="analyticsKirimSumma">0 so'm</strong>
+                <small class="analytics-stat-sub">Бу ой: <span id="analyticsKirimMonth">0</span></small>
+              </div>
+            </article>
+            
+            <article class="analytics-stat-card analytics-stat-success">
+              <div class="analytics-stat-icon">
+                <svg viewBox="0 0 24 24"><use href="#i-warehouse"/></svg>
+              </div>
+              <div class="analytics-stat-content">
+                <span class="analytics-stat-label">Жами Тонна (Кирим)</span>
+                <strong class="analytics-stat-value" id="analyticsTonnaTotal">0 т</strong>
+                <small class="analytics-stat-sub">Қолдиқ: <span id="analyticsTonnaRemaining">0</span></small>
+              </div>
+            </article>
+            
+            <article class="analytics-stat-card analytics-stat-warning">
+              <div class="analytics-stat-icon">
+                <svg viewBox="0 0 24 24"><use href="#i-process"/></svg>
+              </div>
+              <div class="analytics-stat-content">
+                <span class="analytics-stat-label">Ишлатилган Тонна</span>
+                <strong class="analytics-stat-value" id="analyticsTonnaUsed">0 т</strong>
+                <small class="analytics-stat-sub">% <span id="analyticsTonnaPercent">0%</span> ишлатилган</small>
+              </div>
+            </article>
+            
+            <article class="analytics-stat-card analytics-stat-info">
+              <div class="analytics-stat-icon">
+                <svg viewBox="0 0 24 24"><use href="#i-file"/></svg>
+              </div>
+              <div class="analytics-stat-content">
+                <span class="analytics-stat-label">Жами Лист (Сони)</span>
+                <strong class="analytics-stat-value" id="analyticsListTotal">0</strong>
+                <small class="analytics-stat-sub">Ярим: <span id="analyticsListYarim">0</span></small>
+              </div>
+            </article>
+            
+            <article class="analytics-stat-card analytics-stat-accent">
+              <div class="analytics-stat-icon">
+                <svg viewBox="0 0 24 24"><use href="#i-check"/></svg>
+              </div>
+              <div class="analytics-stat-content">
+                <span class="analytics-stat-label">Тайёр Маҳсулот</span>
+                <strong class="analytics-stat-value" id="analyticsTayyorDona">0</strong>
+                <small class="analytics-stat-sub">Жами: <span id="analyticsTayyorSumma">0</span> $</small>
+              </div>
+            </article>
+            
+            <article class="analytics-stat-card analytics-stat-secondary">
+              <div class="analytics-stat-icon">
+                <svg viewBox="0 0 24 24"><use href="#i-order"/></svg>
+              </div>
+              <div class="analytics-stat-content">
+                <span class="analytics-stat-label">Чиқиб Кетган (Лист)</span>
+                <strong class="analytics-stat-value" id="analyticsChiqibKetgan">0</strong>
+                <small class="analytics-stat-sub">Бу ой: <span id="analyticsChiqibMonth">0</span></small>
+              </div>
+            </article>
+            
+            <article class="analytics-stat-card analytics-stat-danger">
+              <div class="analytics-stat-icon">
+                <svg viewBox="0 0 24 24"><use href="#i-activity"/></svg>
+              </div>
+              <div class="analytics-stat-content">
+                <span class="analytics-stat-label">Чиқим (Сумма)</span>
+                <strong class="analytics-stat-value" id="analyticsChiqimSumma">0 so'm</strong>
+                <small class="analytics-stat-sub">Бу ой: <span id="analyticsChiqimMonth">0</span></small>
+              </div>
+            </article>
+            
+            <article class="analytics-stat-card analytics-stat-dark">
+              <div class="analytics-stat-icon">
+                <svg viewBox="0 0 24 24"><use href="#i-stats"/></svg>
+              </div>
+              <div class="analytics-stat-content">
+                <span class="analytics-stat-label">Фойда (Кирим - Чиқим)</span>
+                <strong class="analytics-stat-value" id="analyticsFoyda">0 so'm</strong>
+                <small class="analytics-stat-sub" id="analyticsFoydaPercent">+0%</small>
+              </div>
+            </article>
+          </div>
+          
+          <!-- Analytics Filters -->
+          <div class="analytics-filters">
+            <label>Vaqt oralig'i
+              <select id="analyticsTimeRange">
+                <option value="today">Bugun</option>
+                <option value="week">Oxirgi 7 kun</option>
+                <option value="month" selected="selected">Bu oy</option>
+                <option value="quarter">Oxirgi 3 oy</option>
+                <option value="year">Bu yil</option>
+                <option value="custom">Custom</option>
+              </select>
+            </label>
+            <label id="customDateFromLabel" class="hidden">Boshlanish sanasi
+              <input type="date" id="analyticsDateFrom" />
+            </label>
+            <label id="customDateToLabel" class="hidden">Tugash sanasi
+              <input type="date" id="analyticsDateTo" />
+            </label>
+            <button type="button" id="analyticsApplyFilter" class="quick-action-btn">Qo'llash</button>
+            <button type="button" id="analyticsResetFilter" class="secondary">Tozalash</button>
+          </div>
+          
+          <!-- Charts Grid -->
+          <div class="analytics-charts-grid">
+            <!-- Kirim/Chiqim Chart -->
+            <div class="analytics-chart-card">
+              <h4 class="analytics-chart-title">Kirim va Chiqim (Dinamikasi)</h4>
+              <canvas id="kirimChiqimChart"></canvas>
+            </div>
+            
+            <!-- Mijozlar Chart -->
+            <div class="analytics-chart-card">
+              <h4 class="analytics-chart-title">Mijozlar (Hududlar bo'yicha)</h4>
+              <canvas id="mijozRegionChart"></canvas>
+            </div>
+            
+            <!-- Buyurtmalar Chart -->
+            <div class="analytics-chart-card">
+              <h4 class="analytics-chart-title">Buyurtmalar (Turlar bo'yicha)</h4>
+              <canvas id="buyurtmaTypeChart"></canvas>
+            </div>
+            
+            <!-- Sklad Chart -->
+            <div class="analytics-chart-card">
+              <h4 class="analytics-chart-title">Sklad (Qoldiq)</h4>
+              <canvas id="skladChart"></canvas>
+            </div>
+            
+            <!-- Monthly Trend Chart -->
+            <div class="analytics-chart-card full-width">
+              <h4 class="analytics-chart-title">Oylik Trend (Kirim/Chiqim)</h4>
+              <canvas id="monthlyTrendChart"></canvas>
+            </div>
+            
+            <!-- Activity Chart -->
+            <div class="analytics-chart-card">
+              <h4 class="analytics-chart-title">Faollik (Haftalik)</h4>
+              <canvas id="activityChart"></canvas>
+            </div>
+            
+            <!-- Payment Methods Chart -->
+            <div class="analytics-chart-card">
+              <h4 class="analytics-chart-title">To'lov Usullari</h4>
+              <canvas id="paymentMethodChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="balans" class="panel">
+        <h2>Balans</h2>
+        <div class="balans-mini-tabs">
+          <button type="button" class="balans-tab-btn active" data-view="list">Balans</button>
+          <button type="button" class="balans-tab-btn" data-view="archive">Arxiv</button>
+        </div>
+
+        <div class="balans-cards">
+          <article class="balans-card">
+            <h4>Jami kirim</h4>
+            <strong id="balansKirimTotal">0 so'm</strong>
+          </article>
+          <article class="balans-card">
+            <h4>Jami chiqim</h4>
+            <strong id="balansChiqimTotal">0 so'm</strong>
+          </article>
+          <article class="balans-card">
+            <h4>Qoldiq</h4>
+            <strong id="balansQoldiqTotal">0 so'm</strong>
+          </article>
+          <article class="balans-card">
+            <h4>Tranzaksiyalar</h4>
+            <strong id="balansTransactionsTotal">0</strong>
+          </article>
+        </div>
+
+        <div class="balans-top-actions">
+          <div id="balansViewBadge" class="balans-view-badge hidden">Faol</div>
+          <button type="button" id="openBalansNewPayment" class="quick-action-btn">+ Yangi to'lov</button>
+        </div>
+
+        <div class="balans-filters">
+          <label>Turi
+            <select id="balansTypeFilter">
+              <option value="all">Hammasi</option>
+              <option value="Kirim">Kirim</option>
+              <option value="Chiqim">Chiqim</option>
+            </select>
+          </label>
+          <label>Mijoz
+            <input type="text" id="balansClientFilter" placeholder="Mijozni tanlash yoki qidirish..." />
+          </label>
+          <label>Sana (dan)
+            <input type="date" id="balansFromFilter" />
+          </label>
+          <label>Sana (gacha)
+            <input type="date" id="balansToFilter" />
+          </label>
+          <label>Qidiruv
+            <input type="text" id="balansSearchFilter" placeholder="Hujjat, bank, jo'natuvchi..." />
+          </label>
+          <button type="button" id="balansResetFilters" class="secondary">Tozalash</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>№</th>
+                <th>Sana</th>
+                <th>Turi</th>
+                <th>Mijoz</th>
+                <th>Summa</th>
+                <th>To'lov usuli</th>
+                <th>To'lovchi</th>
+                <th>Izoh</th>
+                <th>Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="balansTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="balansModal" class="mijoz-modal hidden" aria-hidden="true">
+          <div class="mijoz-modal-backdrop" id="balansModalBackdrop"></div>
+          <div class="mijoz-modal-card" role="dialog" aria-modal="true" aria-labelledby="balansModalTitle">
+            <div class="mijoz-modal-head">
+              <h3 id="balansModalTitle">Yangi to'lov</h3>
+              <button type="button" class="mijoz-modal-close" id="closeBalansNewPayment" aria-label="Yopish">×</button>
+            </div>
+
+            <form id="balansForm" class="grid-form balans-grid-form">
+              <label>To'lov turi *
+                <select name="tolovTuri" required>
+                  <option value="">Tanlang</option>
+                  <option>Kirim</option>
+                  <option>Chiqim</option>
+                </select>
+              </label>
+              <label>Summa *<input type="number" name="summa" required /></label>
+              <label>To'lov sanasi *<input type="date" name="sana" required /></label>
+              <label>To'lov usuli *
+                <select name="usul" required>
+                  <option value="">Tanlang</option>
+                  <option>Karta orqali</option>
+                  <option>Qarz shotdan</option>
+                  <option>Naqd pul</option>
+                </select>
+              </label>
+              <label>Mijoz tanlash *
+                <select id="balansClientSelect" name="mijoz" required>
+                  <option value="">Mijozni tanlang</option>
+                </select>
+              </label>
+              <label>To'lovchi ismi<input type="text" name="tolovchi" /></label>
+              <label class="full">Izoh<textarea name="izoh" rows="3"></textarea></label>
+              <div class="balans-form-actions full">
+                <button type="submit">Saqlash</button>
+                <button type="button" id="cancelBalansNewPayment" class="secondary">Bekor qilish</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div id="balansDetailsModal" class="mijoz-modal hidden" aria-hidden="true">
+          <div class="mijoz-modal-backdrop" id="balansDetailsBackdrop"></div>
+          <div class="mijoz-modal-card" role="dialog" aria-modal="true" aria-labelledby="balansDetailsTitle">
+            <div class="mijoz-modal-head">
+              <h3 id="balansDetailsTitle">To'lov ma'lumotlari</h3>
+              <button type="button" class="mijoz-modal-close" id="closeBalansDetailsModal" aria-label="Yopish">×</button>
+            </div>
+
+            <div class="mijoz-details-grid">
+              <div><small>Sana</small><p id="balansDetailsDate">-</p></div>
+              <div><small>Turi</small><p id="balansDetailsType">-</p></div>
+              <div><small>Mijoz</small><p id="balansDetailsClient">-</p></div>
+              <div><small>Summa</small><p id="balansDetailsAmount">-</p></div>
+              <div><small>To'lov usuli</small><p id="balansDetailsMethod">-</p></div>
+              <div><small>To'lovchi</small><p id="balansDetailsPayer">-</p></div>
+              <div class="full"><small>Izoh</small><p id="balansDetailsNote">-</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="mijoz" class="panel">
+        <h2>Mijoz</h2>
+        <div class="mijoz-toolbar">
+          <div class="mijoz-toolbar-left">
+            <strong id="mijozListLabel">Mijozlar ro‘yxati</strong>
+            <button type="button" id="toggleMijozArchive" class="secondary">Arxiv</button>
+          </div>
+          <button type="button" id="openAddMijozModal" class="quick-action-btn">+ Yangi mijoz</button>
+        </div>
+        <div class="mijoz-filters">
+          <input type="text" id="mijozSearch" placeholder="Qidiruv: ism, telefon, hudud..." />
+          <select id="mijozRegionFilter">
+            <option value="all">Barcha hududlar</option>
+          </select>
+          <select id="mijozDateFilter">
+            <option value="all">Barcha sanalar</option>
+            <option value="30">Oxirgi 30 kun</option>
+            <option value="90">Oxirgi 90 kun</option>
+            <option value="365">Oxirgi 1 yil</option>
+          </select>
+          <button type="button" id="mijozResetFilters" class="secondary">Tozalash</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><button type="button" class="mijoz-sort" data-sort="id">#</button></th>
+                <th><button type="button" class="mijoz-sort" data-sort="fio">Familiya Ism</button></th>
+                <th><button type="button" class="mijoz-sort" data-sort="telegram_phone">Telegram</button></th>
+                <th><button type="button" class="mijoz-sort" data-sort="contact_phone">Aloqa uchun</button></th>
+                <th><button type="button" class="mijoz-sort" data-sort="viloyat">Viloyat</button></th>
+                <th><button type="button" class="mijoz-sort" data-sort="hudud">Tuman / Shahar</button></th>
+                <th><button type="button" class="mijoz-sort" data-sort="address">Manzil</button></th>
+                <th><button type="button" class="mijoz-sort" data-sort="registered_date">Ro‘yxat sanasi</button></th>
+                <th>Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="mijozTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="mijozModal" class="mijoz-modal hidden" aria-hidden="true">
+          <div class="mijoz-modal-backdrop" id="mijozModalBackdrop"></div>
+          <div class="mijoz-modal-card" role="dialog" aria-modal="true" aria-labelledby="mijozModalTitle">
+            <div class="mijoz-modal-head">
+              <h3 id="mijozModalTitle">Yangi mijoz qo‘shish</h3>
+              <button type="button" class="mijoz-modal-close" id="closeAddMijozModal" aria-label="Yopish">×</button>
+            </div>
+            <form id="mijozForm" class="grid-form">
+              <label>Familiya Ism *<input type="text" name="fio" required /></label>
+              <label>Telefon (Telegram) *<input type="text" id="mijozTgPhone" name="tg" inputmode="numeric" required /></label>
+              <label>Telefon (Aloqa uchun) *<input type="text" id="mijozAloqaPhone" name="aloqa" inputmode="numeric" required /></label>
+              <label>Viloyat *
+                <select id="mijozViloyat" name="viloyat" required>
+                  <option value="">Viloyat tanlang</option>
+                </select>
+              </label>
+              <label>Tuman / Shahar *
+                <select id="mijozHudud" name="hudud" required disabled>
+                  <option value="">Avval viloyat tanlang</option>
+                </select>
+              </label>
+              <label>Manzil<input type="text" name="manzil" /></label>
+              <label>Ro'yxatdan o'tish sanasi *<input type="date" name="royxat" required /></label>
+              <button type="submit" class="full">Mijoz qo‘shish</button>
+            </form>
+          </div>
+        </div>
+
+        <div id="mijozDetailsModal" class="mijoz-modal hidden" aria-hidden="true">
+          <div class="mijoz-modal-backdrop" id="mijozDetailsBackdrop"></div>
+          <div class="mijoz-modal-card" role="dialog" aria-modal="true" aria-labelledby="mijozDetailsTitle">
+            <div class="mijoz-modal-head">
+              <h3 id="mijozDetailsTitle">Mijoz ma'lumotlari</h3>
+              <button type="button" class="mijoz-modal-close" id="closeMijozDetailsModal" aria-label="Yopish">×</button>
+            </div>
+
+            <div class="mijoz-details-summary">
+              <div>
+                <small>Familiya Ism</small>
+                <strong id="mijozDetailsFio">-</strong>
+              </div>
+              <div>
+                <small>Telefon</small>
+                <strong id="mijozDetailsPhone">-</strong>
+              </div>
+              <div>
+                <small>Manzil</small>
+                <strong id="mijozDetailsAddress">-</strong>
+              </div>
+            </div>
+
+            <div class="mijoz-details-tabs" id="mijozDetailsTabs">
+              <button type="button" class="mijoz-tab-btn active" data-tab="info">Ma'lumotlar</button>
+              <button type="button" class="mijoz-tab-btn" data-tab="balance">Balans tarixi</button>
+              <button type="button" class="mijoz-tab-btn" data-tab="orders">Buyurtmalar</button>
+            </div>
+
+            <div class="mijoz-details-body">
+              <div class="mijoz-tab-pane active" data-pane="info">
+                <div class="mijoz-details-grid">
+                  <div><small>Telegram</small><p id="mijozDetailsTelegram">-</p></div>
+                  <div><small>Aloqa uchun</small><p id="mijozDetailsContact">-</p></div>
+                  <div><small>Viloyat</small><p id="mijozDetailsViloyat">-</p></div>
+                  <div><small>Tuman / Shahar</small><p id="mijozDetailsHudud">-</p></div>
+                  <div class="full"><small>Ro‘yxat sanasi</small><p id="mijozDetailsDate">-</p></div>
+                </div>
+              </div>
+
+              <div class="mijoz-tab-pane" data-pane="balance">
+                <div class="table-wrap mijoz-balance-wrap hidden" id="mijozBalanceWrap">
+                  <table class="mijoz-balance-table">
+                    <thead>
+                      <tr>
+                        <th>Sana</th>
+                        <th>Turi</th>
+                        <th>Summa</th>
+                        <th>To'lov usuli</th>
+                      </tr>
+                    </thead>
+                    <tbody id="mijozBalanceBody"></tbody>
+                  </table>
+                </div>
+                <p class="mijoz-tab-empty" id="mijozBalanceEmpty">Balans tarixi hozircha mavjud emas.</p>
+              </div>
+
+              <div class="mijoz-tab-pane" data-pane="orders">
+                <div class="table-wrap mijoz-balance-wrap hidden" id="mijozOrdersWrap">
+                  <table class="mijoz-balance-table">
+                    <thead>
+                      <tr>
+                        <th>№</th>
+                        <th>Buyurtma sanasi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="mijozOrdersBody"></tbody>
+                  </table>
+                </div>
+                <p class="mijoz-tab-empty" id="mijozOrdersEmpty">Buyurtmalar hozircha mavjud emas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="buyurtmalar" class="panel">
+        <h2>Buyurtmalar</h2>
+        <div class="orders-toolbar">
+          <div class="orders-mini-tabs">
+            <button type="button" class="orders-tab-btn active" data-view="list">Buyurtmalar</button>
+            <button type="button" class="orders-tab-btn" data-view="archive">Arxiv</button>
+          </div>
+          <div class="balans-top-actions">
+            <button type="button" id="openOrdersNewModal" class="quick-action-btn">+ Yangi buyurtma</button>
+          </div>
+        </div>
+
+        <p class="orders-list-title">BUYURTMALAR RO'YXATI</p>
+
+        <div class="table-wrap orders-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>№</th>
+                <th>Mijoz</th>
+                <th>Buyurtma sanasi</th>
+                <th>Nomer</th>
+                <th>Razmer</th>
+                <th>Qalinligi</th>
+                <th>Soni</th>
+                <th>Turi</th>
+                <th>Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="ordersModal" class="mijoz-modal hidden" aria-hidden="true">
+          <div class="mijoz-modal-backdrop" id="ordersModalBackdrop"></div>
+          <div class="mijoz-modal-card orders-modal-card" role="dialog" aria-modal="true" aria-labelledby="ordersModalTitle">
+            <div class="mijoz-modal-head orders-modal-head">
+              <h3 id="ordersModalTitle">Yangi buyurtma</h3>
+              <button type="button" class="mijoz-modal-close" id="closeOrdersNewModal" aria-label="Yopish">×</button>
+            </div>
+
+            <form id="ordersForm" class="grid-form orders-grid-form">
+              <label>Mijoz *
+                <select id="ordersClientSelect" name="clientId" required>
+                  <option value="">Mijozni tanlang</option>
+                </select>
+              </label>
+              <label>Buyurtma sanasi *
+                <input type="date" name="orderDate" required />
+              </label>
+              <label>Nomer *
+                <input type="text" name="nomer" required />
+              </label>
+              <label>Razmer *
+                <input type="text" name="razmer" required />
+              </label>
+              <label>Qalinligi *
+                <input type="text" name="qalinligi" required />
+              </label>
+              <label>Soni *
+                <input type="number" name="soni" min="1" step="1" required />
+              </label>
+              <label>Turi *
+                <select name="turi" required>
+                  <option value="">Turini tanlang</option>
+                  <option value="tekis">tekis</option>
+                  <option value="reflenka">reflenka</option>
+                </select>
+              </label>
+              <div class="balans-form-actions orders-form-actions full">
+                <button type="button" id="cancelOrdersNewModal" class="secondary">Bekor qilish</button>
+                <button type="submit">Qo'shish</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="sklad" class="panel">
+        <h2>Sklad</h2>
+        <div class="section-cards">
+          <article class="section-card clickable card-inbox" data-target="sklad-kirim" role="button" tabindex="0">
+            <div class="card-icon card-icon--inbox"><svg viewBox="0 0 24 24"><use href="#i-inbox"/></svg></div>
+            <div class="card-body">
+              <h3>Kirgan Tovar</h3>
+              <p>Kirim yozuvlari, hujjatlar va inventar</p>
+            </div>
+          </article>
+
+          <article class="section-card clickable card-process" data-target="sklad-yarim" role="button" tabindex="0">
+            <div class="card-icon card-icon--process"><svg viewBox="0 0 24 24"><use href="#i-process"/></svg></div>
+            <div class="card-body">
+              <h3>Yarim Tayyor</h3>
+              <p>Yarim tayyor mahsulotlar va partiyalar</p>
+            </div>
+          </article>
+
+          <article class="section-card clickable card-check" data-target="sklad-tayyor" role="button" tabindex="0">
+            <div class="card-icon card-icon--check"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></div>
+            <div class="card-body">
+              <h3>Tayyor Mahsulot</h3>
+              <p>Oxirgi mahsulotlar va stok</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+<section id="sklad-kirim" class="panel">
+        <div class="panel-top">
+          <button type="button" class="back-btn" data-target="sklad" aria-label="Orqaga">← Orqaga</button>
+          <div class="page-title-with-icon">
+            <span class="page-icon page-icon--inbox" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-inbox"/></svg></span>
+            <h2>Sklad — Kirgan Tovar</h2>
+          </div>
+        </div>
+
+        <div class="orders-mini-tabs">
+          <button type="button" class="orders-tab-btn active" data-view="list">Yangi kirimlar</button>
+          <button type="button" class="orders-tab-btn" data-view="atxot-rulon">Atxot rulon kirimlar</button>
+          <button type="button" class="orders-tab-btn" data-view="atxot-mt">Atxot mt kirimlar</button>
+          <button type="button" class="orders-tab-btn" data-view="archive">Arxiv</button>
+        </div>
+
+        <div class="balans-top-actions">
+          <button type="button" id="openKirimModal" class="quick-action-btn">+ Tovar qo'shish</button>
+        </div>
+
+        <div class="sklad-kirim-filters">
+          <label>Qidiruv
+            <input type="text" id="skladKirimSearch" placeholder="Tovar raqami, o'lcham, kimdan..." />
+          </label>
+          <label>Sana (dan)
+            <input type="date" id="skladKirimFrom" />
+          </label>
+          <label>Sana (gacha)
+            <input type="date" id="skladKirimTo" />
+          </label>
+          <label>Qolgan tonna
+            <select id="skladKirimRemaining">
+              <option value="all">Hammasi</option>
+              <option value="ok">Bor</option>
+              <option value="empty">Tugagan</option>
+            </select>
+          </label>
+          <button type="button" id="skladKirimReset" class="secondary">Tozalash</button>
+        </div>
+
+        <div class="table-wrap sklad-kirim-table-wrap">
+          <table id="skladKirimTable">
+            <thead>
+              <tr>
+                <th>№</th>
+                <th><button type="button" class="sklad-kirim-sort" data-sort="kirim_date">Sana</button></th>
+                <th><button type="button" class="sklad-kirim-sort" data-sort="tovar_number">Tovar raqami</button></th>
+                <th><button type="button" class="sklad-kirim-sort" data-sort="thickness_size">Qalinlik / O'lcham</button></th>
+                <th>Atxot turi</th>
+                <th>Atxot metri</th>
+                <th><button type="button" class="sklad-kirim-sort" data-sort="tonna">Tonna</button></th>
+                <th>Ishlatilgan tonna</th>
+                <th><button type="button" class="sklad-kirim-sort" data-sort="remaining_tonna">Qolgan tonna</button></th>
+                <th><button type="button" class="sklad-kirim-sort" data-sort="price_usd">Narx $</button></th>
+                <th><button type="button" class="sklad-kirim-sort" data-sort="logistics_usd">Logistika $</button></th>
+                <th><button type="button" class="sklad-kirim-sort" data-sort="total_usd">Jami $</button></th>
+                <th>Kimdan</th>
+                <th>Rasm</th>
+                <th>Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="skladKirimTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Kirim modal (replaces inline form) -->
+        <div id="kirimModal" class="mijoz-modal hidden" aria-hidden="true">
+          <div class="mijoz-modal-backdrop" id="kirimModalBackdrop"></div>
+          <div class="mijoz-modal-card" role="dialog" aria-modal="true" aria-labelledby="kirimModalTitle">
+            <div class="mijoz-modal-head">
+              <h3 id="kirimModalTitle">Yangi kirim — tovar qo'shish</h3>
+              <button type="button" class="mijoz-modal-close" id="closeKirimModal" aria-label="Yopish">×</button>
+            </div>
+
+            <form id="kirimForm" class="grid-form" enctype="multipart/form-data">
+              <label>Kirim sana *<input type="date" name="kirimSana" required /></label>
+              <label>Tovar raqami *<input type="text" name="tovarRaqami" required /></label>
+              <label>Qalinlik/O‘lcham *<input type="text" name="olcham" required /></label>
+              <label>Tonna *<input type="number" step="0.01" name="tonna" required /></label>
+              <label>Narx $ *<input type="number" step="0.01" name="narx" required /></label>
+              <label>Logistika $ *<input type="number" step="0.01" name="logistika" required /></label>
+              <label>Jami $ *<input type="number" step="0.01" name="jami" readonly aria-readonly="true" required /></label>
+              <label>Kimdan ism familiya *<input type="text" name="kimdan" required /></label>
+              <label class="file-upload full">
+                <span>Rasm yuklash</span>
+                <input type="file" name="rasm" accept="image/*" id="kirimRasmInput" />
+                <span class="file-upload-card" role="button" tabindex="0">
+                  <span class="file-upload-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><use href="#i-file"/></svg>
+                  </span>
+                  <span class="file-upload-text">
+                    <strong>Fayl tanlang</strong>
+                    <small id="kirimRasmName">Fayl tanlanmadi</small>
+                  </span>
+                  <span class="file-upload-btn">Tanlash</span>
+                </span>
+              </label>
+              <div class="balans-form-actions full">
+                <button type="submit" id="kirimSubmitBtn">Kirimni saqlash</button>
+                <button type="button" id="cancelKirimModal" class="secondary">Bekor qilish</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div id="kirimDetailsModal" class="mijoz-modal hidden" aria-hidden="true">
+          <div class="mijoz-modal-backdrop" id="kirimDetailsBackdrop"></div>
+          <div class="mijoz-modal-card" role="dialog" aria-modal="true" aria-labelledby="kirimDetailsTitle">
+            <div class="mijoz-modal-head">
+              <h3 id="kirimDetailsTitle">Kirim ma'lumotlari</h3>
+              <button type="button" class="mijoz-modal-close" id="closeKirimDetailsModal" aria-label="Yopish">×</button>
+            </div>
+
+            <div class="mijoz-details-grid">
+              <div><small>Sana</small><p id="kirimDetailsDate">-</p></div>
+              <div><small>Tovar raqami</small><p id="kirimDetailsNumber">-</p></div>
+              <div><small>Qalinlik / O'lcham</small><p id="kirimDetailsSize">-</p></div>
+              <div><small>Tonna</small><p id="kirimDetailsTonna">-</p></div>
+              <div><small>Ishlatilgan tonna</small><p id="kirimDetailsUsed">-</p></div>
+              <div><small>Qolgan tonna</small><p id="kirimDetailsRemain">-</p></div>
+              <div><small>Narx $</small><p id="kirimDetailsPrice">-</p></div>
+              <div><small>Logistika $</small><p id="kirimDetailsLogistics">-</p></div>
+              <div><small>Jami $</small><p id="kirimDetailsTotal">-</p></div>
+              <div><small>Kimdan</small><p id="kirimDetailsFrom">-</p></div>
+              <div class="full">
+                <small>Rasm</small>
+                <div class="kirim-image-preview" id="kirimDetailsImageWrap">
+                  <img id="kirimDetailsImage" alt="Kirim rasmi" />
+                  <p class="kirim-image-empty" id="kirimDetailsImageEmpty">Rasm yo'q</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sklad-yarim" class="panel">
+        <div class="panel-top">
+          <button type="button" class="back-btn" data-target="sklad" aria-label="Orqaga">← Orqaga</button>
+          <div class="page-title-with-icon">
+            <span class="page-icon page-icon--process" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-process"/></svg></span>
+            <h2>Sklad — Yarim Tayyor Mahsulot</h2>
+          </div>
+        </div>
+
+        <div class="orders-mini-tabs">
+          <button type="button" class="orders-tab-btn active" data-view="list">Yangi mahsulotlar</button>
+          <button type="button" class="orders-tab-btn" data-view="archive">Arxiv</button>
+        </div>
+
+        <div class="balans-top-actions">
+          <button type="button" id="openYarimFormBtn" class="quick-action-btn">+ Mahsulot qo'shish</button>
+        </div>
+
+        <div class="balans-form-panel collapsed" aria-hidden="true">
+          <button type="button" class="panel-close-btn" aria-label="Yopish">×</button>
+          <form id="yarimForm" class="panel-inline-form" autocomplete="off">
+            <label>Tovar tanlash *
+              <select id="yarimTovarSelect" name="kirimId" class="select-ellipsis" required>
+                <option value="">Tovar tanlang</option>
+              </select>
+            </label>
+            <label>List razmeri *<input type="text" name="razmer" required /></label>
+            <label>List soni *<input type="number" name="listSoni" required /></label>
+            <label>Ishlatilgan tonna *<input type="number" step="0.01" name="usedTonna" required /></label>
+            <label>Atxot turi *
+              <select name="atxotType" required>
+                <option value="">Tanlang</option>
+                <option value="mt">mt</option>
+                <option value="rulon">rulon</option>
+              </select>
+            </label>
+            <label>Atxot rulon mt<input type="text" name="atxot" /></label>
+
+            <div class="balans-form-actions">
+              <button type="submit">Saqlash</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Modal version: opens as centered overlay (per screenshot) -->
+        <div id="yarimModal" class="mijoz-modal hidden" aria-hidden="true">
+          <div class="mijoz-modal-backdrop" id="yarimModalBackdrop"></div>
+          <div class="mijoz-modal-card" role="dialog" aria-modal="true" aria-labelledby="yarimModalTitle">
+            <div class="mijoz-modal-head">
+              <h3 id="yarimModalTitle">Yangi mahsulot — Yarim Tayyor</h3>
+              <button type="button" class="mijoz-modal-close" id="closeYarimModal" aria-label="Yopish">×</button>
+            </div>
+
+            <form id="yarimModalForm" class="grid-form" autocomplete="off">
+              <label>Tovar tanlash *
+                <select id="yarimModalTovarSelect" name="kirimId" class="select-ellipsis" required>
+                  <option value="">Tovar tanlang</option>
+                </select>
+              </label>
+              <label>List razmeri *<input type="text" name="razmer" required /></label>
+              <label>List soni *<input type="number" name="listSoni" required /></label>
+              <label>Ishlatilgan tonna *<input type="number" step="0.01" name="usedTonna" required /></label>
+              <label>Atxot turi *
+                <select name="atxotType" required>
+                  <option value="">Tanlang</option>
+                  <option value="mt">mt</option>
+                  <option value="rulon">rulon</option>
+                </select>
+              </label>
+              <label>Atxot rulon mt<input type="text" name="atxot" /></label>
+
+              <div class="balans-form-actions full">
+                <button type="submit">Saqlash</button>
+                <button type="button" class="secondary" id="cancelYarimModal">Bekor qilish</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>№</th>
+                <th>Mahsulot</th>
+                <th>List razmeri</th>
+                <th>Miqdor</th>
+                <th>Atxot rulon mt</th>
+                <th>Sana</th>
+                <th>Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="yarimTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="yarimDetailsModal" class="mijoz-modal hidden" aria-hidden="true">
+          <div class="mijoz-modal-backdrop" id="yarimDetailsBackdrop"></div>
+          <div class="mijoz-modal-card" role="dialog" aria-modal="true" aria-labelledby="yarimDetailsTitle">
+            <div class="mijoz-modal-head">
+              <h3 id="yarimDetailsTitle">Yarim tayyor ma'lumotlari</h3>
+              <button type="button" class="mijoz-modal-close" id="closeYarimDetailsModal" aria-label="Yopish">×</button>
+            </div>
+
+            <div class="mijoz-details-grid">
+              <div><small>Tovar raqami</small><p id="yarimDetailsNumber">-</p></div>
+              <div><small>Mahsulot</small><p id="yarimDetailsProduct">-</p></div>
+              <div><small>List razmeri</small><p id="yarimDetailsSize">-</p></div>
+              <div><small>Miqdor</small><p id="yarimDetailsCount">-</p></div>
+              <div><small>Ishlatilgan tonna</small><p id="yarimDetailsUsed">-</p></div>
+              <div><small>Atxot rulon mt</small><p id="yarimDetailsAtxot">-</p></div>
+              <div class="full"><small>Sana</small><p id="yarimDetailsDate">-</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sklad-atxot" class="panel">
+        <h2>Sklad — Atxot List</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Mahsulot</th>
+                <th>Razmer</th>
+                <th>Miqdor</th>
+                <th>Sana</th>
+              </tr>
+            </thead>
+            <tbody id="atxotBody">
+              <tr><td>1</td><td>List A</td><td>100x200</td><td>12</td><td>2026-02-19</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sklad-tayyor" class="panel">
+        <div class="panel-top">
+          <button type="button" class="back-btn" data-target="sklad" aria-label="Orqaga">← Orqaga</button>
+          <div class="page-title-with-icon">
+            <span class="page-icon page-icon--check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>
+            <h2>Sklad — Tayyor Mahsulot</h2>
+          </div>
+        </div>
+
+        <div class="balans-top-actions">
+          <button type="button" id="openTayyorFormBtn" class="quick-action-btn">+ Mahsulot qo'shish</button>
+        </div>
+
+        <div class="balans-form-panel collapsed" aria-hidden="true">
+          <button type="button" class="panel-close-btn" aria-label="Yopish">×</button>
+          <form id="tayyorForm" class="grid-form">
+            <label>Shtamp № *<input type="text" name="shtamp" required /></label>
+            <label>Razmer *<input type="text" name="razmer" required /></label>
+            <label>Qalinlik *<input type="text" name="qalinlik" required /></label>
+            <label>Dona *<input type="number" id="dona" name="dona" required /></label>
+            <label>Narx $ *<input type="number" id="narx" step="0.01" name="narx" required /></label>
+            <label>Umumiy Narx $ AUTO<input type="number" id="umumiy" name="umumiy" readonly /></label>
+            <label>Massa<input type="text" name="massa" /></label>
+            <label>Sana *<input type="date" name="sana" required /></label>
+
+            <div class="balans-form-actions full">
+              <button type="submit">Tayyor mahsulot saqlash</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Modal version: opens as centered overlay (per screenshot) -->
+        <div id="tayyorModal" class="mijoz-modal hidden" aria-hidden="true">
+          <div class="mijoz-modal-backdrop" id="tayyorModalBackdrop"></div>
+          <div class="mijoz-modal-card" role="dialog" aria-modal="true" aria-labelledby="tayyorModalTitle">
+            <div class="mijoz-modal-head">
+              <h3 id="tayyorModalTitle">Yangi mahsulot — Tayyor Mahsulot</h3>
+              <button type="button" class="mijoz-modal-close" id="closeTayyorModal" aria-label="Yopish">×</button>
+            </div>
+
+            <form id="tayyorModalForm" class="grid-form">
+              <label>Shtamp № *<input type="text" name="shtamp" required /></label>
+              <label>Razmer *<input type="text" name="razmer" required /></label>
+              <label>Qalinlik *<input type="text" name="qalinlik" required /></label>
+              <label>Dona *<input type="number" id="dona_modal" name="dona" required /></label>
+              <label>Narx $ *<input type="number" id="narx_modal" step="0.01" name="narx" required /></label>
+              <label>Umumiy Narx $ AUTO<input type="number" id="umumiy_modal" name="umumiy" readonly /></label>
+              <label>Massa<input type="text" name="massa" /></label>
+              <label>Sana *<input type="date" name="sana" required /></label>
+
+              <div class="balans-form-actions full">
+                <button type="submit">Saqlash</button>
+                <button type="button" class="secondary" id="cancelTayyorModal">Bekor qilish</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>№</th>
+                <th>Shtamp</th>
+                <th>Razmer</th>
+                <th>Qalinlik</th>
+                <th>Dona</th>
+                <th>Narx $</th>
+                <th>Umumiy $</th>
+                <th>Sana</th>
+              </tr>
+            </thead>
+            <tbody id="tayyorTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="faollik" class="panel">
+        <h2>Faollik Jurnali</h2>
+        <div class="faollik-filters">
+          <label>Foydalanuvchi
+            <select id="activityUserFilter">
+              <option value="all">Hammasi</option>
+            </select>
+          </label>
+          <label>Amal turi
+            <select id="activityActionFilter">
+              <option value="all">Hammasi</option>
+              <option value="kirish">Kirish</option>
+              <option value="chiqish">Chiqish</option>
+              <option value="yaratish">Yaratish</option>
+              <option value="o'zgartirish">O'zgartirish</option>
+              <option value="o'chirish">O'chirish</option>
+              <option value="ko'rish">Ko'rish</option>
+              <option value="boshqa">Boshqa</option>
+            </select>
+          </label>
+          <label>Ob'ekt turi
+            <select id="activityObjectFilter">
+              <option value="all">Hammasi</option>
+              <option value="tizim">Tizim</option>
+              <option value="balans">Balans</option>
+              <option value="mijoz">Mijoz</option>
+              <option value="buyurtma">Buyurtma</option>
+              <option value="sklad">Sklad</option>
+              <option value="boshqa">Boshqa</option>
+            </select>
+          </label>
+          <label>Qidiruv
+            <input type="text" id="activitySearch" placeholder="Tavsif yoki admin bo'yicha qidirish..." />
+          </label>
+          <label>Sana (dan)
+            <input type="date" id="activityFrom" />
+          </label>
+          <label>Sana (gacha)
+            <input type="date" id="activityTo" />
+          </label>
+          <label>Sahifadagi yozuv
+            <select id="activityPageSize">
+              <option value="10">10</option>
+              <option value="20" selected>20</option>
+              <option value="50">50</option>
+            </select>
+          </label>
+          <button type="button" id="activityResetFilters" class="secondary">Tozalash</button>
+        </div>
+
+        <div class="table-wrap faollik-table-wrap">
+          <table class="faollik-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Vaqt</th>
+                <th>Admin</th>
+                <th>Amal</th>
+                <th>Ob'ekt</th>
+                <th>Tavsif</th>
+                <th>IP</th>
+              </tr>
+            </thead>
+            <tbody id="activityLog"></tbody>
+          </table>
+        </div>
+
+        <div class="faollik-pagination">
+          <button type="button" id="activityPrevPage" class="secondary">← Oldingi</button>
+          <span id="activityPageInfo" class="faollik-page-info">1 / 1</span>
+          <button type="button" id="activityNextPage" class="secondary">Keyingi →</button>
+        </div>
+      </section>
+
+      <section id="foydalanuvchilar" class="panel">
+        <h2>Foydalanuvchilar</h2>
+        <div class="section-cards access-view-cards">
+          <article class="section-card clickable card-inbox access-view-card" data-target="foydalanuvchilar-users" role="button" tabindex="0">
+            <div class="card-icon card-icon--inbox"><svg viewBox="0 0 24 24"><use href="#i-users"/></svg></div>
+            <div class="card-body">
+              <h3>Users</h3>
+              <p>Foydalanuvchilar ro'yxati va qidiruv</p>
+            </div>
+          </article>
+          <article class="section-card clickable card-process access-view-card" data-target="foydalanuvchilar-roles" role="button" tabindex="0">
+            <div class="card-icon card-icon--process"><svg viewBox="0 0 24 24"><use href="#i-key"/></svg></div>
+            <div class="card-body">
+              <h3>Role ruxsatlari</h3>
+              <p>Role bo'yicha view / edit / create sozlamalari</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="foydalanuvchilar-users" class="panel">
+        <div class="panel-top">
+          <button type="button" class="back-btn" data-target="foydalanuvchilar" aria-label="Orqaga">← Orqaga</button>
+          <div class="page-title-with-icon">
+            <span class="page-icon page-icon--inbox" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-users"/></svg></span>
+            <h2>Access Control — Users</h2>
+          </div>
+        </div>
+
+        <div id="accessUsersPane">
+          <div class="access-toolbar">
+            <input type="text" id="accessUsersSearch" placeholder="Ism, familiya, telefon bo'yicha qidiruv..." />
+            <select id="accessUsersRoleFilter">
+              <option value="all">Barcha rollar</option>
+            </select>
+            <button type="button" id="accessUsersReset" class="secondary">Tozalash</button>
+            <button type="button" id="accessOpenCreateUser" class="quick-action-btn">+ Yangi</button>
+          </div>
+
+          <div id="accessCreateUserWrap" class="mijoz-modal hidden" aria-hidden="true">
+            <div class="mijoz-modal-backdrop" id="accessCreateUserBackdrop"></div>
+            <div class="mijoz-modal-card access-user-modal-card" role="dialog" aria-modal="true" aria-labelledby="accessCreateUserTitle">
+              <div class="mijoz-modal-head">
+                <h3 id="accessCreateUserTitle">Yangi foydalanuvchi</h3>
+                <button type="button" class="mijoz-modal-close" id="closeAccessCreateUser" aria-label="Yopish">×</button>
+              </div>
+
+              <form id="accessCreateUserForm" class="grid-form access-create-form">
+                <label>Login *<input type="text" name="username" required /></label>
+                <label>Ism *<input type="text" name="firstName" required /></label>
+                <label>Familiya *<input type="text" name="lastName" required /></label>
+                <label>Telefon raqam *<input type="text" name="phone" inputmode="tel" required /></label>
+                <label id="accessCreateUserPasswordLabel">Parol *<input type="password" id="accessCreateUserPassword" name="password" required /></label>
+                <label>Roli *
+                  <select id="accessCreateUserRoleSelect" name="role" required>
+                    <option value="">Tanlang</option>
+                    <option>admin</option>
+                    <option>buxgalteriya</option>
+                    <option>callcenter</option>
+                    <option>xodim</option>
+                  </select>
+                </label>
+                <div class="access-create-actions full">
+                  <button type="submit" class="quick-action-btn">Saqlash</button>
+                  <button type="button" id="accessCancelCreateUser" class="secondary">Bekor qilish</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div id="accessUserDetailsModal" class="mijoz-modal hidden" aria-hidden="true">
+            <div class="mijoz-modal-backdrop" id="accessUserDetailsBackdrop"></div>
+            <div class="mijoz-modal-card access-user-details-card" role="dialog" aria-modal="true" aria-labelledby="accessUserDetailsTitle">
+              <div class="mijoz-modal-head">
+                <h3 id="accessUserDetailsTitle">Foydalanuvchi ma'lumotlari</h3>
+                <button type="button" class="mijoz-modal-close" id="closeAccessUserDetails" aria-label="Yopish">×</button>
+              </div>
+              <div class="mijoz-details-grid">
+                <div><small>ID</small><p id="accessUserDetailsId">-</p></div>
+                <div><small>Roli</small><p id="accessUserDetailsRole">-</p></div>
+                <div><small>Ism</small><p id="accessUserDetailsFirstName">-</p></div>
+                <div><small>Familiya</small><p id="accessUserDetailsLastName">-</p></div>
+                <div><small>Telefon</small><p id="accessUserDetailsPhone">-</p></div>
+                <div class="full"><small>Yaratilgan</small><p id="accessUserDetailsCreatedAt">-</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap access-users-table-wrap">
+            <table class="access-users-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Ism</th>
+                  <th>Familiya</th>
+                  <th>Telefon</th>
+                  <th>Role</th>
+                  <th>Login</th>
+                  <th>Yaratilgan</th>
+                  <th>Amallar</th>
+                </tr>
+              </thead>
+              <tbody id="accessUsersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="foydalanuvchilar-roles" class="panel">
+        <div class="panel-top">
+          <button type="button" class="back-btn" data-target="foydalanuvchilar" aria-label="Orqaga">← Orqaga</button>
+          <div class="page-title-with-icon">
+            <span class="page-icon page-icon--process" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-key"/></svg></span>
+            <h2>Access Control — Role ruxsatlari</h2>
+          </div>
+        </div>
+
+        <div id="accessRolesPane">
+          <div class="access-roles-layout">
+            <div class="access-role-list-card">
+              <div class="access-role-list-head">
+                <h3>Rollar</h3>
+              </div>
+              <div class="access-role-create">
+                <input type="text" id="accessNewRoleInput" placeholder="Yangi role nomi (masalan: menejer)" />
+                <button type="button" id="accessAddRoleBtn" class="secondary">+ Role</button>
+              </div>
+              <div id="accessRoleList" class="access-role-list"></div>
+            </div>
+            <div class="access-role-perm-card">
+              <div class="access-role-perm-head">
+                <h3 id="accessRoleTitle">Role tanlang</h3>
+                <small id="accessRoleUsersCount">0 users</small>
+              </div>
+              <div id="accessPermissionsMatrix" class="access-permissions-matrix"></div>
+              <div class="access-permissions-empty" id="accessPermissionsEmpty">
+                Role tanlang yoki yangi role yarating
+              </div>
+              <div class="access-role-actions">
+                <button type="button" id="accessSaveRolePerms" class="quick-action-btn">Ruxsatlarni saqlash</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="confirmModal" class="confirm-modal hidden" aria-hidden="true">
+    <div class="confirm-backdrop" id="confirmBackdrop"></div>
+    <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <h3 id="confirmTitle">Tasdiqlang</h3>
+      <p id="confirmMessage">Davom etilsinmi?</p>
+      <div class="confirm-actions">
+        <button type="button" id="confirmCancel" class="secondary">Otmena</button>
+        <button type="button" id="confirmOk">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=20260307-01"></script>
+</body>
+</html>
